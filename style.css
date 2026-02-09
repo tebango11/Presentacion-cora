@@ -1,0 +1,235 @@
+:root{
+  --bg1:#0b0610;
+  --bg2:#16071b;
+  --card: rgba(255,255,255,.08);
+  --stroke: rgba(255,255,255,.12);
+  --txt: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.70);
+  --pink:#ff4d8d;
+  --pink2:#ff77a9;
+  --glow: rgba(255,77,141,.45);
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--txt);
+  background: radial-gradient(1200px 900px at 20% 10%, #2a0d2c 0%, transparent 60%),
+              radial-gradient(1000px 700px at 80% 20%, #2a0936 0%, transparent 55%),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+  min-height: 100vh;
+  overflow-x:hidden;
+}
+
+.bg{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(700px 500px at 50% 110%, rgba(255,77,141,.18) 0%, transparent 70%),
+    radial-gradient(600px 420px at 20% 80%, rgba(255,119,169,.12) 0%, transparent 70%);
+  filter: blur(0px);
+}
+
+.wrap{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+}
+
+.hero{
+  text-align:center;
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+
+.badge{
+  display:inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.06);
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing:.2px;
+  margin-bottom: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.hero h1{
+  margin: 6px 0 6px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.05;
+  text-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+
+.hero p{
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.card{
+  margin: 18px auto 0;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+
+.form label{
+  display:block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.row{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input{
+  flex: 1 1 240px;
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.25);
+  color: var(--txt);
+  outline: none;
+  font-size: 15px;
+  transition: .2s ease;
+}
+input:focus{
+  border-color: rgba(255,77,141,.55);
+  box-shadow: 0 0 0 4px rgba(255,77,141,.15);
+}
+
+.btn{
+  flex: 0 0 auto;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,77,141,.35);
+  background: linear-gradient(135deg, rgba(255,77,141,.95), rgba(255,119,169,.95));
+  color: #170610;
+  font-weight: 800;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+  box-shadow: 0 14px 40px rgba(255,77,141,.18);
+}
+.btn:hover{ filter: brightness(1.03); }
+.btn:active{ transform: translateY(1px) scale(.99); }
+
+.hint{
+  display:block;
+  margin-top: 8px;
+  color: rgba(255,255,255,.55);
+}
+
+.stage{
+  margin-top: 16px;
+  border-radius: 18px;
+  border: 1px dashed rgba(255,255,255,.18);
+  background: rgba(0,0,0,.18);
+  padding: 14px;
+  min-height: 360px;
+  position: relative;
+  overflow:hidden;
+}
+
+.placeholder{
+  height: 332px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap: 10px;
+  color: rgba(255,255,255,.62);
+}
+
+.sparkle{
+  font-size: 34px;
+  animation: floaty 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(255,77,141,.20));
+}
+
+@keyframes floaty{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+}
+
+.hidden{ display:none; }
+
+.heartArea{
+  height: 332px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap: 10px;
+  position: relative;
+}
+
+.heart{
+  width: min(520px, 100%);
+  height: 260px;
+  position: relative;
+  filter: drop-shadow(0 20px 50px rgba(255,77,141,.22));
+  animation: pop .45s ease-out;
+}
+
+@keyframes pop{
+  from{ transform: scale(.95); opacity: .2; }
+  to{ transform: scale(1); opacity: 1; }
+}
+
+/* Cada "píxel" de texto dentro del corazón */
+.cell{
+  position:absolute;
+  transform: translate(-50%, -50%);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: .2px;
+  color: rgba(255,255,255,.92);
+  text-shadow: 0 0 14px rgba(255,77,141,.35);
+  animation: twinkle 1.6s ease-in-out infinite;
+  user-select:none;
+  white-space:nowrap;
+}
+
+.cell em{
+  font-style: normal;
+  color: rgba(255,77,141,.95);
+}
+
+@keyframes twinkle{
+  0%,100%{ opacity: .75; transform: translate(-50%, -50%) scale(1); }
+  50%{ opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+}
+
+.finalText{
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 900;
+  text-align:center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,77,141,.28);
+  background: rgba(255,77,141,.08);
+  box-shadow: 0 14px 60px rgba(255,77,141,.12);
+}
+
+.finalText span{
+  color: var(--pink2);
+  text-shadow: 0 0 18px rgba(255,119,169,.35);
+}
+
+.foot{
+  text-align:center;
+  margin-top: 14px;
+  color: rgba(255,255,255,.55);
+  font-size: 13px;
+}

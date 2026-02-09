@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corazón con tu nombre 💖</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="badge">💘 Love Page</div>
+      <h1>Un corazón para ti</h1>
+      <p>Escribe tu nombre y crea un corazón lleno de amor ✨</p>
+    </header>
+
+    <section class="card">
+      <div class="form">
+        <label for="nombre">Tu nombre</label>
+        <div class="row">
+          <input id="nombre" type="text" maxlength="20" placeholder="Ej: Esteban" autocomplete="off" />
+          <button id="btnCrear" class="btn">Crear mi corazón</button>
+        </div>
+        <small class="hint">Tip: presiona <b>Enter</b> también.</small>
+      </div>
+
+      <div class="stage" aria-live="polite">
+        <div id="heartArea" class="heartArea hidden">
+          <div id="heart" class="heart" role="img" aria-label="Corazón"></div>
+          <div id="finalText" class="finalText"></div>
+        </div>
+
+        <div id="placeholder" class="placeholder">
+          <div class="sparkle">✨</div>
+          <p>Tu corazón aparecerá aquí</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Hecho con ❤️ para alguien especial.
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
